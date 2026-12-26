@@ -1,828 +1,147 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ใบสมัครเข้าแก๊ง KINGCOBRA</title>
-  <!-- Google Fonts: Prompt, Kanit & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    :root {
-      --bg-deep: #050507;
-      --card-bg: rgba(12, 12, 16, 0.76);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-focus: rgba(226, 232, 240, 0.45);
-      --starlight: #f1f5f9;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background-color: var(--bg-deep);
-      color: #f4f4f5;
-      font-family: 'Prompt', 'Kanit', 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Subtle Deep Space Radial Gradients */
-    body {
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(148, 163, 184, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 82% 88%, rgba(226, 232, 240, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 35%);
-      background-attachment: fixed;
-    }
-
-    /* Fullscreen Animated Starfield & Shooting Stars Canvas */
-    #starCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Handcrafted Dark Glassmorphism Card */
-    .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.88),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-        0 0 40px -20px rgba(226, 232, 240, 0.08);
-    }
-
-    /* Minimal Dark Street Input Fields */
-    .dark-input {
-      background: rgba(5, 5, 8, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f4f4f5;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dark-input::placeholder {
-      color: rgba(161, 161, 170, 0.45);
-      font-weight: 300;
-    }
-
-    .dark-input:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-      background: rgba(9, 9, 13, 0.82);
-    }
-
-    .dark-input:focus {
-      outline: none;
-      border-color: var(--border-focus);
-      background: rgba(10, 10, 15, 0.92);
-      box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.08), 0 0 20px -5px rgba(226, 232, 240, 0.15);
-    }
-
-    /* Fixed Gang Logo Frame (Top Left) */
-    .gang-logo-frame {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(8, 8, 12, 0.95));
-      box-shadow:
-        0 8px 24px -8px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Decorative Static Star Frame (Top Right) */
-    .star-badge-frame {
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.14), rgba(10, 10, 14, 0.92));
-      box-shadow:
-        0 0 20px rgba(226, 232, 240, 0.16),
-        inset 0 0 12px rgba(255, 255, 255, 0.08);
-    }
-
-    /* Info Icon Badge for :info: fields */
-    .info-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 17px;
-      height: 17px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e4e4e7;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      font-style: italic;
-      flex-shrink: 0;
-    }
-
-    /* Submit Button Polish */
-    .submit-btn {
-      background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%);
-      color: #09090b;
-      box-shadow: 0 10px 25px -8px rgba(255, 255, 255, 0.22);
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px -8px rgba(255, 255, 255, 0.35);
-      filter: brightness(1.04);
-    }
-
-    .submit-btn:active:not(:disabled) {
-      transform: translateY(0px) scale(0.99);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050507;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    /* Fade-in Animation */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes pulseStar {
-      0%, 100% { opacity: 0.85; transform: scale(1); filter: drop-shadow(0 0 6px rgba(255,255,255,0.55)); }
-      50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.9)); }
-    }
-    .star-twinkle {
-      animation: pulseStar 3.2s ease-in-out infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(9, 9, 11, 0.25);
-      border-top-color: #09090b;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    /* Branch symbol styling */
-    .branch-cue {
-      color: rgba(161, 161, 170, 0.55);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      user-select: none;
-    }
-  </style>
-</head>
-<body class="relative min-h-screen flex items-center justify-center px-3 py-8 sm:px-6 sm:py-12">
-
-  <!-- Animated Starfield & Shooting Stars Canvas -->
-  <canvas id="starCanvas"></canvas>
-
-  <!-- Toast Notification (for warnings/errors) -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md w-full pointer-events-none">
-    <div id="toastInner" class="glass-card rounded-2xl px-4 py-3 flex items-start gap-3 border border-white/15 shadow-2xl pointer-events-auto">
-      <span id="toastIcon" class="text-base mt-0.5">✦</span>
-      <div class="text-sm text-zinc-200 leading-relaxed flex-1" id="toastMsg"></div>
-      <button type="button" onclick="hideToast()" class="text-zinc-500 hover:text-zinc-200 transition text-lg leading-none px-1">&times;</button>
-    </div>
-  </div>
-
-  <!-- Main Application Card -->
-  <main class="relative z-10 w-full max-w-[540px] animate-fade-up">
-    <div class="glass-card rounded-[24px] p-5 sm:p-8 relative overflow-hidden">
-
-      <!-- Subtle top edge starlight sheen -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
-
-      <!-- Header: Fixed Gang Logo (Top Left) + Title + Decorative Star Frame (Top Right) -->
-      <header class="flex items-start justify-between gap-3 sm:gap-4 mb-6">
-        <!-- Top-Left: Fixed Static Gang Logo + Title -->
-        <div class="flex items-center gap-3.5 min-w-0">
-          <!-- Static Non-Clickable Logo Frame -->
-          <div class="gang-logo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center overflow-hidden shrink-0 select-none">
-            <img
-              id="gangLogoImg"
-              src=""
-              alt="KINGCOBRA Logo"
-              class="w-full h-full object-cover hidden"
-            />
-            <!-- Sleek Fallback SVG Emblem (Crown / Cobra Crest) -->
-            <div id="gangLogoFallback" class="w-full h-full flex items-center justify-center p-2.5 text-zinc-100">
-              <svg viewBox="0 0 64 64" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 24L20 34L32 14L44 34L52 24L48 46H16L12 24Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.08)"/>
-                <circle cx="32" cy="14" r="3" fill="currentColor"/>
-                <circle cx="12" cy="24" r="2.5" fill="currentColor"/>
-                <circle cx="52" cy="24" r="2.5" fill="currentColor"/>
-                <path d="M22 46L32 54L42 46" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Title & Subtitle -->
-          <div class="min-w-0">
-            <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-zinc-400 mb-0.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-zinc-200 shadow-[0_0_8px_rgba(255,255,255,0.85)]"></span>
-              <span>Official Gang</span>
-            </div>
-            <h1 id="gangNameTitle" class="text-xl sm:text-[26px] font-bold tracking-wider text-white leading-tight truncate">
-              KINGCOBRA
-            </h1>
-            <p class="text-xs sm:text-[13px] text-zinc-400 font-light truncate">
-              ใบสมัครเข้าแก๊ง / Application
-            </p>
-          </div>
-        </div>
-
-        <!-- Top-Right: Small Decorative Static Star Image Slot -->
-        <div class="shrink-0 flex flex-col items-center select-none pt-0.5">
-          <div class="star-badge-frame w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center overflow-hidden">
-            <img
-              id="starAvatarImg"
-              src=""
-              alt="Star Emblem"
-              class="w-full h-full object-cover hidden"
-            />
-            <!-- Clean Glowing Star SVG Fallback -->
-            <div id="starPlaceholder" class="flex items-center justify-center text-white star-twinkle">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
-              </svg>
-            </div>
-          </div>
-          <!-- Tiny corner star accent -->
-          <span class="relative -mt-2.5 ml-7 sm:ml-8 w-4 h-4 rounded-full bg-[#09090b] border border-white/25 flex items-center justify-center text-[8px] text-white shadow-[0_0_8px_rgba(255,255,255,0.45)] pointer-events-none">
-            ★
-          </span>
-        </div>
-      </header>
-
-      <!-- Divider -->
-      <div class="h-px w-full bg-gradient-to-r from-white/15 via-white/5 to-transparent mb-6"></div>
-
-      <!-- Application Form -->
-      <form id="applicationForm" class="space-y-5" novalidate>
-
-        <!-- Field 1: ชื่อ-ดิส : -->
-        <div class="group">
-          <label for="discordName" class="block text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-            ชื่อ-ดิส <span class="text-zinc-400">:</span>
-            <span class="text-zinc-500 text-xs font-normal ml-1">*</span>
-          </label>
-          <div class="flex items-center gap-2.5 pl-1">
-            <span class="branch-cue text-base leading-none">┗</span>
-            <input
-              type="text"
-              id="discordName"
-              name="discordName"
-              required
-              autocomplete="off"
-              placeholder="พร้อม @ เช่น @kingcobra_user"
-              class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm"
-            />
-          </div>
-        </div>
-
-        <!-- Field 2: ชื่อ-นามสกุล ( ic ): -->
-        <div class="group">
-          <label for="icName" class="block text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-            ชื่อ-นามสกุล ( ic )<span class="text-zinc-400">:</span>
-            <span class="text-zinc-500 text-xs font-normal ml-1">*</span>
-          </label>
-          <div class="flex items-center gap-2.5 pl-1">
-            <span class="branch-cue text-base leading-none">┗</span>
-            <input
-              type="text"
-              id="icName"
-              name="icName"
-              required
-              autocomplete="off"
-              placeholder="ระบุชื่อ-นามสกุลตัวละครในเกม"
-              class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm"
-            />
-          </div>
-        </div>
-
-        <!-- Field 3 & 5 Side-by-side on larger screens -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
-          <!-- Field 3: :info: อายุ ( OC ): -->
-          <div class="group">
-            <label for="ocAge" class="flex items-center gap-1.5 text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-              <span class="info-badge" title="info">i</span>
-              <span>อายุ ( OC )<span class="text-zinc-400">:</span></span>
-              <span class="text-zinc-500 text-xs font-normal">*</span>
-            </label>
-            <div class="flex items-center gap-2.5 pl-1">
-              <span class="branch-cue text-base leading-none">┗</span>
-              <input
-                type="number"
-                id="ocAge"
-                name="ocAge"
-                min="1"
-                max="120"
-                required
-                placeholder="เช่น 18"
-                class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm"
-              />
-            </div>
-          </div>
-
-          <!-- Field 5: :info: ชื่อเล่น : -->
-          <div class="group">
-            <label for="nickname" class="flex items-center gap-1.5 text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-              <span class="info-badge" title="info">i</span>
-              <span>ชื่อเล่น <span class="text-zinc-400">:</span></span>
-              <span class="text-zinc-500 text-xs font-normal">*</span>
-            </label>
-            <div class="flex items-center gap-2.5 pl-1">
-              <span class="branch-cue text-base leading-none">┗</span>
-              <input
-                type="text"
-                id="nickname"
-                name="nickname"
-                required
-                autocomplete="off"
-                placeholder="ชื่อเล่นของคุณ"
-                class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm"
-              />
-            </div>
-          </div>
-        </div>
-
-        <!-- Field 4: :info: สาเหตุการเข้า: -->
-        <div class="group">
-          <label for="reason" class="flex items-center gap-1.5 text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-            <span class="info-badge" title="info">i</span>
-            <span>สาเหตุการเข้า<span class="text-zinc-400">:</span></span>
-            <span class="text-zinc-500 text-xs font-normal">*</span>
-          </label>
-          <div class="flex items-start gap-2.5 pl-1">
-            <span class="branch-cue text-base leading-none mt-3">┗</span>
-            <textarea
-              id="reason"
-              name="reason"
-              rows="3"
-              required
-              placeholder="เหตุผลที่อยากเข้าร่วมแก๊ง KINGCOBRA..."
-              class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm resize-y min-h-[88px]"
-            ></textarea>
-          </div>
-        </div>
-
-        <!-- Field 6: ลิงค์ โปรไฟล์ IG / Facbook: -->
-        <div class="group">
-          <label for="socialLink" class="block text-sm font-medium text-zinc-100 tracking-wide mb-1.5">
-            ลิงค์ โปรไฟล์ IG / Facbook<span class="text-zinc-400">:</span>
-            <span class="text-zinc-500 text-xs font-normal ml-1">*</span>
-          </label>
-          <div class="flex items-center gap-2.5 pl-1">
-            <span class="branch-cue text-base leading-none">┗</span>
-            <input
-              type="text"
-              id="socialLink"
-              name="socialLink"
-              required
-              autocomplete="off"
-              placeholder="https://instagram.com/... หรือลิงก์ Facebook"
-              class="dark-input w-full rounded-xl px-3.5 py-2.5 sm:py-3 text-sm"
-            />
-          </div>
-        </div>
-
-        <!-- Inline Error Hint -->
-        <p id="formError" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3.5 py-2.5"></p>
-
-        <!-- Submit Button -->
-        <div class="pt-2">
-          <button
-            type="submit"
-            id="submitBtn"
-            class="submit-btn w-full rounded-xl py-3.5 px-5 font-semibold text-sm tracking-wide flex items-center justify-center gap-2.5 cursor-pointer"
-          >
-            <span id="submitBtnText">ส่งใบสมัคร</span>
-            <svg id="submitIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-            <div id="submitSpinner" class="spinner hidden"></div>
-          </button>
-        </div>
-
-        <!-- Clean Footer -->
-        <footer class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500 font-light">
-          <span>© <span id="gangFooter">KINGCOBRA</span></span>
-          <span>Recruitment Portal</span>
-        </footer>
-      </form>
-    </div>
-  </main>
-
-  <!-- Success / Preview Modal -->
-  <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 py-6 bg-black/75 backdrop-blur-sm">
-    <div class="glass-card rounded-[24px] p-6 sm:p-8 max-w-md w-full text-center relative border border-white/15 animate-fade-up">
-      <div class="w-14 h-14 mx-auto rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white text-2xl mb-4 shadow-[0_0_25px_rgba(255,255,255,0.2)]">
-        ★
-      </div>
-      <h2 class="text-xl font-semibold text-white mb-2">ส่งใบสมัครเรียบร้อยแล้ว</h2>
-      <p class="text-sm text-zinc-300 font-light leading-relaxed mb-5">
-        รอทีมงานตรวจสอบข้อมูลผ่าน Discord นะครับ
-      </p>
-
-      <!-- Preview Box (shown when WEBHOOK_URL isn't configured yet) -->
-      <div id="previewBox" class="hidden text-left bg-black/65 border border-white/10 rounded-xl p-4 mb-5 text-xs text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto"></div>
-
-      <button
-        type="button"
-        id="closeModalBtn"
-        class="submit-btn w-full rounded-xl py-3 px-4 font-semibold text-sm cursor-pointer"
-      >
-        ปิดหน้าต่าง
-      </button>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // ตั้งค่าระบบที่นี่ (CONFIGURATION)
-    // =========================================================================
-    const GANG_NAME = "KINGCOBRA";
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1584265880609493172/goV3F6Kkz_rec_87oIX9Ztigom3iRjJYA0I128v55XqutmIoBbSvDVWWhcg4Evsd_won"; // <-- วางลิงก์ Discord Webhook ของคุณตรงนี้
-    const GANG_LOGO_URL = "https://cdn.discordapp.com/attachments/1583447421571174511/1583447447982571642/3_20261127102506.png?ex=6b290eda&is=6b27bd5a&hm=dfe466566c26be60807cc12b6db60c490304b74c8011e32f89e24245d29f8321&"; // <-- ใส่ลิงก์รูปโลโก้แก๊ง หรือชื่อไฟล์ เช่น "logo.png" (มุมบนซ้าย)
-    const DEFAULT_STAR_IMAGE = "https://cdn.discordapp.com/attachments/1583447421571174511/1583447447982571642/3_20261127102506.png?ex=6b290eda&is=6b27bd5a&hm=dfe466566c26be60807cc12b6db60c490304b74c8011e32f89e24245d29f8321&"; // <-- ใส่ลิงก์รูปดาวมุมขวาบน (ถ้ามี)
-    // =========================================================================
-
-    // Apply Gang Name across UI
-    document.getElementById("gangNameTitle").textContent = GANG_NAME;
-    document.getElementById("gangFooter").textContent = GANG_NAME;
-    document.title = `ใบสมัครเข้าแก๊ง ${GANG_NAME}`;
-
-    // =========================================================================
-    // Fixed Static Gang Logo (Top Left)
-    // =========================================================================
-    const gangLogoImg = document.getElementById("gangLogoImg");
-    const gangLogoFallback = document.getElementById("gangLogoFallback");
-
-    if (GANG_LOGO_URL && GANG_LOGO_URL.trim() !== "") {
-      gangLogoImg.src = GANG_LOGO_URL.trim();
-      gangLogoImg.classList.remove("hidden");
-      gangLogoFallback.classList.add("hidden");
-      gangLogoImg.onerror = () => {
-        gangLogoImg.classList.add("hidden");
-        gangLogoFallback.classList.remove("hidden");
-      };
-    }
-
-    // =========================================================================
-    // Decorative Static Star Slot (Top Right)
-    // =========================================================================
-    const starAvatarImg = document.getElementById("starAvatarImg");
-    const starPlaceholder = document.getElementById("starPlaceholder");
-
-    if (DEFAULT_STAR_IMAGE && DEFAULT_STAR_IMAGE.trim() !== "") {
-      starAvatarImg.src = DEFAULT_STAR_IMAGE.trim();
-      starAvatarImg.classList.remove("hidden");
-      starPlaceholder.classList.add("hidden");
-      starAvatarImg.onerror = () => {
-        starAvatarImg.classList.add("hidden");
-        starPlaceholder.classList.remove("hidden");
-      };
-    }
-
-    // =========================================================================
-    // Toast Helper
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(message, type = "info") {
-      const toast = document.getElementById("toast");
-      const toastMsg = document.getElementById("toastMsg");
-      const toastIcon = document.getElementById("toastIcon");
-      const toastInner = document.getElementById("toastInner");
-
-      toastMsg.textContent = message;
-      toastInner.classList.remove("border-amber-400/30", "border-rose-400/30", "border-white/15");
-
-      if (type === "warning") {
-        toastIcon.textContent = "⚠";
-        toastIcon.className = "text-amber-300 text-base mt-0.5";
-        toastInner.classList.add("border-amber-400/30");
-      } else if (type === "error") {
-        toastIcon.textContent = "✕";
-        toastIcon.className = "text-rose-300 text-base mt-0.5";
-        toastInner.classList.add("border-rose-400/30");
-      } else {
-        toastIcon.textContent = "✦";
-        toastIcon.className = "text-zinc-200 text-base mt-0.5";
-        toastInner.classList.add("border-white/15");
-      }
-
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 6000);
-    }
-
-    function hideToast() {
-      document.getElementById("toast").classList.add("hidden");
-    }
-
-    // =========================================================================
-    // Form Submission & Discord Webhook Integration
-    // =========================================================================
-    const form = document.getElementById("applicationForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const submitBtnText = document.getElementById("submitBtnText");
-    const submitIcon = document.getElementById("submitIcon");
-    const submitSpinner = document.getElementById("submitSpinner");
-    const formError = document.getElementById("formError");
-    const successModal = document.getElementById("successModal");
-    const previewBox = document.getElementById("previewBox");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-
-    function setLoading(isLoading) {
-      submitBtn.disabled = isLoading;
-      submitBtnText.textContent = isLoading ? "กำลังส่งใบสมัคร..." : "ส่งใบสมัคร";
-      submitIcon.classList.toggle("hidden", isLoading);
-      submitSpinner.classList.toggle("hidden", !isLoading);
-    }
-
-    function openSuccessModal(previewText = null) {
-      if (previewText) {
-        previewBox.textContent = previewText;
-        previewBox.classList.remove("hidden");
-      } else {
-        previewBox.classList.add("hidden");
-      }
-      successModal.classList.remove("hidden");
-      successModal.classList.add("flex");
-    }
-
-    closeModalBtn.addEventListener("click", () => {
-      successModal.classList.add("hidden");
-      successModal.classList.remove("flex");
-    });
-
-    successModal.addEventListener("click", (e) => {
-      if (e.target === successModal) {
-        successModal.classList.add("hidden");
-        successModal.classList.remove("flex");
-      }
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      formError.classList.add("hidden");
-
-      const data = {
-        discordName: document.getElementById("discordName").value.trim(),
-        icName: document.getElementById("icName").value.trim(),
-        ocAge: document.getElementById("ocAge").value.trim(),
-        reason: document.getElementById("reason").value.trim(),
-        nickname: document.getElementById("nickname").value.trim(),
-        socialLink: document.getElementById("socialLink").value.trim(),
-      };
-
-      // Client-side validation
-      if (
-        !data.discordName ||
-        !data.icName ||
-        !data.ocAge ||
-        !data.reason ||
-        !data.nickname ||
-        !data.socialLink
-      ) {
-        formError.textContent = "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนส่งใบสมัครครับ";
-        formError.classList.remove("hidden");
-        return;
-      }
-
-      const formattedDescription = [
-        `**ชื่อ-ดิส :**\n┗ ${data.discordName}`,
-        `**ชื่อ-นามสกุล ( ic ): **\n┗ ${data.icName}`,
-        `**:info: อายุ ( OC ): **\n┗ ${data.ocAge}`,
-        `**:info: สาเหตุการเข้า: **\n┗ ${data.reason}`,
-        `**:info: ชื่อเล่น : **\n┗ ${data.nickname}`,
-        `**ลิงค์ โปรไฟล์ IG / Facbook: **\n┗ ${data.socialLink}`,
-      ].join("\n\n");
-
-      const payload = {
-        username: `${GANG_NAME} Application`,
-        embeds: [
-          {
-            title: `★ ใบสมัครเข้าแก๊ง ${GANG_NAME}`,
-            color: 0x0b0b0f,
-            description: formattedDescription,
-            footer: {
-              text: `${GANG_NAME} Recruitment System`,
-            },
-            timestamp: new Date().toISOString(),
-          },
-        ],
-      };
-
-      const isWebhookUnset =
-        !WEBHOOK_URL ||
-        WEBHOOK_URL.trim() === "" ||
-        WEBHOOK_URL.includes("ใส่ลิงก์_WEBHOOK_DISCORD_ที่นี่");
-
-      setLoading(true);
-
-      if (isWebhookUnset) {
-        setTimeout(() => {
-          setLoading(false);
-          showToast(
-            "ยังไม่ได้ตั้งค่า WEBHOOK_URL ในโค้ด — แสดงตัวอย่างข้อความที่จะส่งเข้า Discord แทนครับ",
-            "warning"
-          );
-          const plainPreview =
-            `[ตัวอย่างข้อความที่จะส่งเข้า Discord]\n\n` +
-            `★ ใบสมัครเข้าแก๊ง ${GANG_NAME}\n\n` +
-            `ชื่อ-ดิส :\n┗ ${data.discordName}\n\n` +
-            `ชื่อ-นามสกุล ( ic ):\n┗ ${data.icName}\n\n` +
-            `อายุ ( OC ):\n┗ ${data.ocAge}\n\n` +
-            `สาเหตุการเข้า:\n┗ ${data.reason}\n\n` +
-            `ชื่อเล่น :\n┗ ${data.nickname}\n\n` +
-            `ลิงค์ โปรไฟล์ IG / Facbook:\n┗ ${data.socialLink}`;
-          openSuccessModal(plainPreview);
-        }, 600);
-        return;
-      }
-
-      try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        form.reset();
-        openSuccessModal(null);
-      } catch (err) {
-        console.error("Webhook error:", err);
-        showToast(
-          "ส่งใบสมัครไม่สำเร็จ กรุณาตรวจสอบลิงก์ Discord Webhook หรือการเชื่อมต่ออินเทอร์เน็ต",
-          "error"
-        );
-      } finally {
-        setLoading(false);
-      }
-    });
-
-    // =========================================================================
-    // HTML5 Canvas: Twinkling Stars & Graceful Shooting Stars (ดาวตก)
-    // =========================================================================
-    const canvas = document.getElementById("starCanvas");
-    const ctx = canvas.getContext("2d");
-
-    let width = 0;
-    let height = 0;
-    let stars = [];
-    let shootingStars = [];
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initStars();
-    }
-
-    function initStars() {
-      const count = Math.floor((width * height) / 9500);
-      stars = Array.from({ length: Math.max(70, Math.min(count, 180)) }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.35 + 0.35,
-        alpha: Math.random() * 0.7 + 0.2,
-        speed: Math.random() * 0.015 + 0.005,
-        phase: Math.random() * Math.PI * 2,
-      }));
-    }
-
-    function spawnShootingStar() {
-      const startX = Math.random() * (width * 0.85) + width * 0.1;
-      const startY = Math.random() * (height * 0.35);
-      const length = Math.random() * 110 + 70;
-      const speed = Math.random() * 7 + 8;
-      const angle = (Math.PI / 180) * (135 + (Math.random() * 12 - 6));
-
-      shootingStars.push({
-        x: startX,
-        y: startY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        length,
-        life: 0,
-        maxLife: Math.random() * 45 + 45,
-        width: Math.random() * 1.4 + 0.8,
-      });
-    }
-
-    let time = 0;
-    let nextShootDelay = 120;
-
-    function animate() {
-      time += 1;
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw Twinkling Stars
-      for (const s of stars) {
-        const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed + s.phase);
-        const a = s.alpha * (0.45 + 0.55 * twinkle);
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(241, 245, 249, ${a.toFixed(3)})`;
-        ctx.fill();
-      }
-
-      // Periodically spawn shooting stars
-      nextShootDelay -= 1;
-      if (nextShootDelay <= 0) {
-        spawnShootingStar();
-        nextShootDelay = Math.floor(Math.random() * 180 + 130);
-      }
-
-      // Draw Shooting Stars
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const st = shootingStars[i];
-        st.x += st.vx;
-        st.y += st.vy;
-        st.life += 1;
-
-        const progress = st.life / st.maxLife;
-        const opacity = progress < 0.15 ? progress / 0.15 : 1 - (progress - 0.15) / 0.85;
-
-        const tailX = st.x - (st.vx / Math.hypot(st.vx, st.vy)) * st.length;
-        const tailY = st.y - (st.vy / Math.hypot(st.vx, st.vy)) * st.length;
-
-        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${(opacity * 0.95).toFixed(3)})`);
-        grad.addColorStop(0.25, `rgba(219, 234, 254, ${(opacity * 0.55).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(219, 234, 254, 0)");
-
-        ctx.beginPath();
-        ctx.moveTo(st.x, st.y);
-        ctx.lineTo(tailX, tailY);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = st.width;
-        ctx.lineCap = "round";
-        ctx.stroke();
-
-        // Glowing head dot
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.width * 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity.toFixed(3)})`;
-        ctx.fill();
-
-        if (st.life >= st.maxLife || st.x < -150 || st.y > height + 150) {
-          shootingStars.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    window.addEventListener("load", () => {
-      resizeCanvas();
-      animate();
-      setTimeout(spawnShootingStar, 800);
-    });
-  </script>
-</body>
-</html>
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local VirtualUser = game:GetService("VirtualUser")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ลบ GUI เก่าถ้ามี (กันซ้ำตอนรันใหม่)
+local existing = playerGui:FindFirstChild("SakuraRainbowAntiAFK")
+if existing then
+	existing:Destroy()
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SakuraRainbowAntiAFK"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- กรอบนอกขอบสีรุ้ง
+local rainbowFrame = Instance.new("Frame")
+rainbowFrame.Name = "RainbowBorder"
+rainbowFrame.Size = UDim2.fromOffset(300, 178)
+rainbowFrame.Position = UDim2.fromScale(0.5, 0.5)
+rainbowFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+rainbowFrame.BackgroundColor3 = Color3.new(1, 1, 1)
+rainbowFrame.BorderSizePixel = 0
+rainbowFrame.Active = true
+rainbowFrame.Draggable = true
+rainbowFrame.Parent = screenGui
+
+Instance.new("UICorner", rainbowFrame).CornerRadius = UDim.new(0, 16)
+
+local rainbowGradient = Instance.new("UIGradient")
+rainbowGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 158, 205)), -- ชมพูซากุระ
+	ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 214, 165)), -- พีชพาสเทล
+	ColorSequenceKeypoint.new(0.40, Color3.fromRGB(253, 255, 182)), -- เหลืองอ่อน
+	ColorSequenceKeypoint.new(0.60, Color3.fromRGB(189, 255, 214)), -- เขียวมิ้นต์
+	ColorSequenceKeypoint.new(0.80, Color3.fromRGB(189, 224, 255)), -- ฟ้าพาสเทล
+	ColorSequenceKeypoint.new(1.00, Color3.fromRGB(226, 194, 255)), -- ม่วงลาเวนเดอร์
+})
+rainbowGradient.Parent = rainbowFrame
+
+-- การ์ดด้านในโทนชมพูหวาน
+local card = Instance.new("Frame")
+card.Name = "Card"
+card.Size = UDim2.new(1, -8, 1, -8)
+card.Position = UDim2.fromOffset(4, 4)
+card.BackgroundColor3 = Color3.fromRGB(255, 242, 247)
+card.BorderSizePixel = 0
+card.Parent = rainbowFrame
+
+Instance.new("UICorner", card).CornerRadius = UDim.new(0, 13)
+
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 14)
+padding.PaddingBottom = UDim.new(0, 14)
+padding.PaddingLeft = UDim.new(0, 16)
+padding.PaddingRight = UDim.new(0, 16)
+padding.Parent = card
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 26)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.TextColor3 = Color3.fromRGB(194, 24, 91)
+title.Text = "SAKURA ANTI-AFK"
+title.Parent = card
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(1, 0, 0, 6)
+bar.Position = UDim2.fromOffset(0, 32)
+bar.BackgroundColor3 = Color3.new(1, 1, 1)
+bar.BorderSizePixel = 0
+bar.Parent = card
+
+Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+local barGradient = rainbowGradient:Clone()
+barGradient.Parent = bar
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, 0, 0, 24)
+statusLabel.Position = UDim2.fromOffset(0, 48)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 13
+statusLabel.TextColor3 = Color3.fromRGB(156, 74, 106)
+statusLabel.Text = "สถานะ: ปิดอยู่ (รอเปิดใช้งาน)"
+statusLabel.Parent = card
+
+-- ปุ่มเปิด/ปิด Anti-AFK (เริ่มต้นเป็นปิด)
+local antiAfkEnabled = false
+local triggerCount = 0
+
+local antiAfkBtn = Instance.new("TextButton")
+antiAfkBtn.Size = UDim2.new(1, 0, 0, 44)
+antiAfkBtn.Position = UDim2.fromOffset(0, 82)
+antiAfkBtn.BackgroundColor3 = Color3.fromRGB(255, 214, 232)
+antiAfkBtn.TextColor3 = Color3.fromRGB(136, 14, 79)
+antiAfkBtn.Font = Enum.Font.GothamBold
+antiAfkBtn.TextSize = 14
+antiAfkBtn.Text = "เปิด Anti-AFK"
+antiAfkBtn.Parent = card
+
+Instance.new("UICorner", antiAfkBtn).CornerRadius = UDim.new(0, 10)
+
+-- แอนิเมชันสายรุ้งหมุน
+RunService.RenderStepped:Connect(function(dt)
+	rainbowGradient.Rotation = (rainbowGradient.Rotation + dt * 55) % 360
+	barGradient.Rotation = (barGradient.Rotation - dt * 80) % 360
+end)
+
+-- กันหลับเมื่อเปิดใช้งานอยู่เท่านั้น
+player.Idled:Connect(function()
+	if not antiAfkEnabled then
+		return
+	end
+
+	pcall(function()
+		VirtualUser:CaptureController()
+		VirtualUser:ClickButton2(Vector2.new())
+		triggerCount += 1
+		statusLabel.Text = string.format("สถานะ: เปิดอยู่ | กันหลับแล้ว %d ครั้ง", triggerCount)
+	end)
+end)
+
+antiAfkBtn.MouseButton1Click:Connect(function()
+	antiAfkEnabled = not antiAfkEnabled
+
+	if antiAfkEnabled then
+		antiAfkBtn.Text = "ปิด Anti-AFK"
+		statusLabel.Text = string.format("สถานะ: เปิดอยู่ | กันหลับแล้ว %d ครั้ง", triggerCount)
+		TweenService:Create(antiAfkBtn, TweenInfo.new(0.15), {
+			BackgroundColor3 = Color3.fromRGB(255, 92, 168),
+			TextColor3 = Color3.new(1, 1, 1),
+		}):Play()
+	else
+		antiAfkBtn.Text = "เปิด Anti-AFK"
+		statusLabel.Text = "สถานะ: ปิดอยู่"
+		TweenService:Create(antiAfkBtn, TweenInfo.new(0.15), {
+			BackgroundColor3 = Color3.fromRGB(255, 214, 232),
+			TextColor3 = Color3.fromRGB(136, 14, 79),
+		}):Play()
+	end
+end)
